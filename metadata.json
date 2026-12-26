@@ -1,0 +1,8 @@
+{
+  "name": "Wholeworldtechnologies School and College",
+  "description": "Official website for Wholeworldtechnologies School and College featuring academics, admissions enquiry, news and events, gallery, social hub, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

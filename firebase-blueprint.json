@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public institutional profile, contact placeholders/details, social media links, and announcements configured by admins.",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "tagline": { "type": "string", "maxLength": 220 },
+        "admissionStatusText": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "officeHours": { "type": "string", "maxLength": 180 },
+        "mapQuery": { "type": "string", "maxLength": 240 },
+        "whatsappNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{0,20}$" },
+        "whatsappMessage": { "type": "string", "maxLength": 300 },
+        "whatsappChannelUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "youtubeVideoId": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9_-]{0,20}$" },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "principalTitle": { "type": "string", "maxLength": 120 },
+        "principalMessage": { "type": "string", "maxLength": 2400 },
+        "vicePrincipalName": { "type": "string", "maxLength": 120 },
+        "vicePrincipalTitle": { "type": "string", "maxLength": 120 },
+        "vicePrincipalMessage": { "type": "string", "maxLength": 2400 },
+        "historyText": { "type": "string", "maxLength": 2400 },
+        "missionText": { "type": "string", "maxLength": 1200 },
+        "visionText": { "type": "string", "maxLength": 1200 },
+        "feeNotice": { "type": "string", "maxLength": 1000 },
+        "eligibilitySchool": { "type": "string", "maxLength": 1000 },
+        "eligibilityCollege": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionName", "updatedAt"]
+    },
+    "AdmissionEnquiry": {
+      "title": "AdmissionEnquiry",
+      "description": "Admission enquiry submitted by prospective parents or students. Private PII readable only by admins.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "section": { "type": "string", "enum": ["school", "college"] },
+        "gradeOrProgram": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "previousSchool": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "website": { "type": "string", "maxLength": 0 },
+        "status": { "type": "string", "enum": ["new", "contacted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentName",
+        "parentName",
+        "email",
+        "phone",
+        "section",
+        "gradeOrProgram",
+        "website",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "General contact message submitted by site visitors. Private PII readable only by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "website": { "type": "string", "maxLength": 0 },
+        "status": { "type": "string", "enum": ["new", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "email",
+        "subject",
+        "message",
+        "website",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsEvent": {
+      "title": "NewsEvent",
+      "description": "Announcements, news articles, and campus calendar events.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["news", "event"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "eventTime": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 6000 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "imageAlt": { "type": "string", "maxLength": 200 },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type",
+        "title",
+        "date",
+        "category",
+        "summary",
+        "body",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photo or YouTube video entry in the campus gallery with mandatory consent confirmation when students appear.",
+      "type": "object",
+      "properties": {
+        "mediaType": { "type": "string", "enum": ["photo", "video"] },
+        "category": { "type": "string", "enum": ["Campus", "Academics", "Labs & Library", "Events", "Videos"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "altText": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 400 },
+        "includesStudents": { "type": "boolean" },
+        "consentConfirmed": { "type": "boolean" },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "mediaType",
+        "category",
+        "title",
+        "altText",
+        "url",
+        "includesStudents",
+        "consentConfirmed",
+        "authorUid",
+        "createdAt"
+      ]
+    },
+    "FacultyMember": {
+      "title": "FacultyMember",
+      "description": "Faculty profile managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "enum": ["School", "College", "Administration"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualification": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "photoUrl": { "type": "string", "maxLength": 400 },
+        "photoAlt": { "type": "string", "maxLength": 200 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "role",
+        "department",
+        "subject",
+        "qualification",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Role lookup document granting admin privileges to the corresponding UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public institutional settings document at /siteSettings/public."
+    },
+    "/admissionEnquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/AdmissionEnquiry" },
+      "description": "Private admission enquiry submissions (public create, admin-only read/update/delete)."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact form messages (public create, admin-only read/update/delete)."
+    },
+    "/newsEvents/{itemId}": {
+      "schema": { "$ref": "#/entities/NewsEvent" },
+      "description": "News articles and calendar events (public read when published, admin write)."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Campus gallery photos and videos with student consent enforcement."
+    },
+    "/faculty/{memberId}": {
+      "schema": { "$ref": "#/entities/FacultyMember" },
+      "description": "Faculty directory profiles (public read, admin write)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records managed out-of-band."
+    }
+  }
+}
